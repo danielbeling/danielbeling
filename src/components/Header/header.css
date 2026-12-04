@@ -81,12 +81,12 @@
   gap: 8px;
 }
 
-.header-menu-toggle {
+.header-actions .header-menu-toggle {
   display: none;
 }
 
 @media (max-width: 900px) {
-  .header-menu-toggle {
+  .header-actions .header-menu-toggle {
     display: inline-flex;
   }
 
