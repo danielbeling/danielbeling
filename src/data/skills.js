@@ -1,176 +1,108 @@
-import Tail from "../img/tail.png";
-import Vercel from "../img/vercel.png";
-import TypeScript from "../img/typescript.png";
-import Nodejs from "../img/nodejs.png";
-import MySql from "../img/mysql.png";
-import Nginx from "../img/nginx.png";
-import VSCODE from "../img/vscode.png";
-import csharp from "../img/cc.png";
-import dotnet from "../img/dotnet.png";
+import {
+  SiN8N,
+  SiGooglegemini,
+  SiWhatsapp,
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiJavascript,
+  SiAngular,
+  SiElectron,
+  SiTailwindcss,
+  SiTanstack,
+  SiHtml5,
+  SiCss,
+  SiNodedotjs,
+  SiNestjs,
+  SiExpress,
+  SiDotnet,
+  SiPrisma,
+  SiPostgresql,
+  SiMysql,
+  SiMongodb,
+  SiRedis,
+  SiFirebase,
+  SiRabbitmq,
+  SiDocker,
+  SiNginx,
+  SiJenkins,
+  SiLinux,
+  SiGit,
+  SiGithub,
+  SiVercel,
+  SiPostman,
+} from "react-icons/si";
+import { FaAws } from "react-icons/fa";
+import { TbBrandCSharp, TbBrandVscode, TbMessageChatbot, TbRobot } from "react-icons/tb";
+import { FiCpu, FiDatabase, FiLayout, FiServer } from "react-icons/fi";
 
+// Itens sem "color" herdam a cor do texto (marcas monocromaticas legiveis nos dois temas).
 export const skills = [
   {
     title: "IA & Automação",
+    description: "Agentes conversacionais, LLMs e fluxos automatizados que eliminam trabalho manual.",
+    icon: FiCpu,
+    featured: true,
     skills: [
-      {
-        name: "n8n",
-        image: "https://cdn.simpleicons.org/n8n/EA4B71",
-      },
-      {
-        name: "Google Gemini / GenAI",
-        image: "https://cdn.simpleicons.org/googlegemini/8E75B2",
-      },
-      {
-        name: "Groq / LLMs",
-        image: "https://cdn.simpleicons.org/openai/854CE6",
-      },
-      {
-        name: "WhatsApp API (SERPRO)",
-        image: "https://cdn.simpleicons.org/whatsapp/25D366",
-      },
-      {
-        name: "TypeBot",
-        image: "https://cdn.simpleicons.org/chatbot/00A3FF",
-      },
+      { name: "n8n", icon: SiN8N, color: "#EA4B71" },
+      { name: "Google Gemini / GenAI", icon: SiGooglegemini, color: "#8E75B2" },
+      { name: "Groq / LLMs", icon: TbRobot, color: "#F55036" },
+      { name: "WhatsApp API (SERPRO)", icon: SiWhatsapp, color: "#25D366" },
+      { name: "TypeBot", icon: TbMessageChatbot, color: "#0042DA" },
     ],
   },
   {
     title: "Frontend & Mobile",
+    description: "Interfaces rápidas, acessíveis e escaláveis para web, mobile e desktop.",
+    icon: FiLayout,
     skills: [
-      {
-        name: "React.js",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
-      },
-      {
-        name: "Next.js",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",
-      },
-      {
-        name: "TypeScript",
-        image: TypeScript,
-      },
-      {
-        name: "JavaScript",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
-      },
-      {
-        name: "Angular",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angularjs/angularjs-original.svg",
-      },
-      {
-        name: "React Native",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
-      },
-      {
-        name: "Electron.js",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/electron/electron-original.svg",
-      },
-      {
-        name: "Tailwind CSS",
-        image: Tail,
-      },
-      {
-        name: "HTML5",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
-      },
-      {
-        name: "CSS3",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
-      },
+      { name: "React.js", icon: SiReact, color: "#61DAFB" },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+      { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+      { name: "TanStack", icon: SiTanstack, color: "#FF4154" },
+      { name: "Angular", icon: SiAngular, color: "#DD0031" },
+      { name: "React Native", icon: SiReact, color: "#61DAFB" },
+      { name: "Electron.js", icon: SiElectron, color: "#47848F" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+      { name: "HTML5", icon: SiHtml5, color: "#E34F26" },
+      { name: "CSS3", icon: SiCss, color: "#1572B6" },
     ],
   },
   {
     title: "Backend & Dados",
+    description: "APIs seguras, integrações e modelagem de dados relacionais e NoSQL.",
+    icon: FiDatabase,
     skills: [
-      {
-        name: "Node.js",
-        image: Nodejs,
-      },
-      {
-        name: "NestJS",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg",
-      },
-      {
-        name: "Express.js",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
-      },
-      {
-        name: "C#",
-        image: csharp,
-      },
-      {
-        name: ".NET",
-        image: dotnet,
-      },
-      {
-        name: "Prisma ORM",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg",
-      },
-      {
-        name: "PostgreSQL",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
-      },
-      {
-        name: "MySQL",
-        image: MySql,
-      },
-      {
-        name: "MongoDB",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
-      },
-      {
-        name: "Redis",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg",
-      },
-      {
-        name: "Firebase",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg",
-      },
+      { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
+      { name: "NestJS", icon: SiNestjs, color: "#E0234E" },
+      { name: "Express.js", icon: SiExpress },
+      { name: "C#", icon: TbBrandCSharp, color: "#9B4F96" },
+      { name: ".NET", icon: SiDotnet, color: "#512BD4" },
+      { name: "Prisma ORM", icon: SiPrisma },
+      { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
+      { name: "MySQL", icon: SiMysql, color: "#4479A1" },
+      { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+      { name: "Redis", icon: SiRedis, color: "#FF4438" },
+      { name: "RabbitMQ", icon: SiRabbitmq, color: "#FF6600" },
+      { name: "Firebase", icon: SiFirebase, color: "#FFCA28" },
     ],
   },
   {
     title: "DevOps & Ferramentas",
+    description: "Deploy, CI/CD e infraestrutura para colocar sistemas em produção com confiança.",
+    icon: FiServer,
     skills: [
-      {
-        name: "Docker",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
-      },
-      {
-        name: "Nginx",
-        image: Nginx,
-      },
-      {
-        name: "Jenkins CI/CD",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg",
-      },
-      {
-        name: "Linux VPS",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg",
-      },
-      {
-        name: "Git",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
-      },
-      {
-        name: "GitHub",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
-      },
-      {
-        name: "Vercel",
-        image: Vercel,
-      },
-      {
-        name: "AWS",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
-      },
-      {
-        name: "VS Code",
-        image: VSCODE,
-      },
-      {
-        name: "Postman",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg",
-      },
+      { name: "Docker", icon: SiDocker, color: "#2496ED" },
+      { name: "Nginx", icon: SiNginx, color: "#009639" },
+      { name: "Jenkins CI/CD", icon: SiJenkins, color: "#D24939" },
+      { name: "Linux VPS", icon: SiLinux, color: "#FCC624" },
+      { name: "Git", icon: SiGit, color: "#F05032" },
+      { name: "GitHub", icon: SiGithub },
+      { name: "Vercel", icon: SiVercel },
+      { name: "AWS", icon: FaAws, color: "#FF9900" },
+      { name: "VS Code", icon: TbBrandVscode, color: "#007ACC" },
+      { name: "Postman", icon: SiPostman, color: "#FF6C37" },
     ],
   },
 ];

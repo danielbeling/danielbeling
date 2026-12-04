@@ -1,38 +1,29 @@
 import React from "react";
-import styled from "styled-components";
 import { education } from "../utils/constants";
-import EducationCard from "./cards/EducationCard.jsx";
-import { VerticalTimeline } from "react-vertical-timeline-component";
-import "react-vertical-timeline-component/style.min.css";
-import './Education.css';
+import SectionHeader from "../ui/SectionHeader";
+import Timeline from "../ui/Timeline";
 
-const Container = styled.div`
-  margin-top: 100px;
-  display: flex;
-  flex-direction: column;
-  justify-content-center;
-  position: relative;
-  z-index: 1;
-  align-items: center;
-`;
+const items = education.map((entry) => ({
+  id: entry.id,
+  img: entry.img,
+  title: entry.degree,
+  subtitle: entry.school,
+  date: entry.date,
+  description: entry.desc,
+}));
 
-const Education = () => {
-  return (
-    <Container id="education">
-      <div className="education-wrapper">
-        <div className="education-title">Formação Acadêmica</div>
-        <div className="education-desc" style={{ marginBottom: "40px" }}>
-          Minha formação acadêmica tem sido uma jornada de autodescoberta e crescimento. Os detalhes da minha formação educacional são os seguintes.
-        </div>
-
-        <VerticalTimeline>
-          {education.map((education, index) => (
-            <EducationCard key={`education-${index}`} education={education} />
-          ))}
-        </VerticalTimeline>
-      </div>
-    </Container>
-  );
-};
+const Education = () => (
+  <section id="education" className="section" aria-labelledby="education-title">
+    <div className="container">
+      <SectionHeader
+        id="education-title"
+        eyebrow="Formação"
+        title="Formação & Cursos"
+        description="Cursos e certificações que formam a base técnica do meu trabalho."
+      />
+      <Timeline items={items} />
+    </div>
+  </section>
+);
 
 export default Education;

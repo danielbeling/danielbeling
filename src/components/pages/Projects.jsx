@@ -1,105 +1,112 @@
-import React, { useState, useRef, useMemo } from "react";
+import React, { useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { projects, PROJECT_CATEGORIES } from "../utils/constants";
+import SectionHeader from "../ui/SectionHeader";
+import Reveal from "../ui/Reveal";
 import ProjectCard from "./cards/ProjectCard";
-import "./styles/global.css";
 import "./styles/projects.css";
 
 const INITIAL_VISIBLE = 6;
 const LOAD_STEP = 6;
 
+const categoryCounts = projects.reduce(
+  (counts, project) => ({ ...counts, [project.category]: (counts[project.category] || 0) + 1 }),
+  { Todos: projects.length }
+);
+
 const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState("Todos");
-  const [visibleProjects, setVisibleProjects] = useState(INITIAL_VISIBLE);
-  const titleRef = useRef(null);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
+  const sectionRef = useRef(null);
 
-  const filteredProjects = useMemo(() => {
-    if (selectedCategory === "Todos") return projects;
-    return projects.filter((project) => project.category === selectedCategory);
-  }, [selectedCategory]);
+  const filteredProjects = useMemo(
+    () =>
+      selectedCategory === "Todos"
+        ? projects
+        : projects.filter((project) => project.category === selectedCategory),
+    [selectedCategory]
+  );
 
-  const categoryCounts = useMemo(() => {
-    const counts = { Todos: projects.length };
-    projects.forEach((project) => {
-      counts[project.category] = (counts[project.category] || 0) + 1;
-    });
-    return counts;
-  }, []);
+  const remaining = filteredProjects.length - visibleCount;
 
   const handleCategoryChange = (category) => {
     setSelectedCategory(category);
-    setVisibleProjects(INITIAL_VISIBLE);
-  };
-
-  const handleShowMore = () => {
-    setVisibleProjects((prev) =>
-      Math.min(prev + LOAD_STEP, filteredProjects.length)
-    );
-  };
-
-  const handleShowAll = () => {
-    setVisibleProjects(filteredProjects.length);
+    setVisibleCount(INITIAL_VISIBLE);
   };
 
   const handleShowLess = () => {
-    setVisibleProjects(INITIAL_VISIBLE);
-    if (titleRef.current) {
-      titleRef.current.scrollIntoView({ behavior: "smooth" });
-    }
+    setVisibleCount(INITIAL_VISIBLE);
+    sectionRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section id="projects" className="skills-container" ref={titleRef} aria-label="Projetos">
-      <div className="skills-wrapper">
-        <h2 className="skills-title" style={{ marginTop: "80px" }}>
-          Projetos
-        </h2>
-        <p className="skills-desc" style={{ marginBottom: "28px" }}>
-          Sistemas corporativos, soluções GovTech, automações com IA/n8n e projetos web desenvolvidos recentemente e ao longo da minha trajetória.
-        </p>
+    <section id="projects" className="section" ref={sectionRef} aria-labelledby="projects-title">
+      <div className="container">
+        <SectionHeader
+          id="projects-title"
+          eyebrow="Portfólio"
+          title="Projetos em Destaque"
+          description="Sistemas corporativos, soluções GovTech, automações com IA/n8n e projetos web desenvolvidos ao longo da minha trajetória."
+        />
 
-        <div className="projects-filters" role="tablist" aria-label="Filtrar projetos por categoria">
-          {PROJECT_CATEGORIES.map((category) => (
-            <button
-              key={category}
-              type="button"
-              role="tab"
-              aria-selected={selectedCategory === category}
-              onClick={() => handleCategoryChange(category)}
-              className={`projects-filter-btn ${
-                selectedCategory === category ? "active" : ""
-              }`}
-            >
-              {category}
-              <span className="projects-filter-count">
-                {categoryCounts[category] || 0}
-              </span>
-            </button>
-          ))}
-        </div>
-
-        <div className="skills-skills-container">
-          {filteredProjects.slice(0, visibleProjects).map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
-
-        <div className="projects-pagination-actions">
-          {visibleProjects < filteredProjects.length && (
-            <>
-              <button type="button" onClick={handleShowMore} className="btn-load-more">
-                Mostrar mais ({filteredProjects.length - visibleProjects} restantes)
+        <Reveal className="projects-filters" role="tablist" aria-label="Filtrar projetos por categoria">
+          {PROJECT_CATEGORIES.map((category) => {
+            const isActive = selectedCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleCategoryChange(category)}
+                className={`projects-filter ${isActive ? "is-active" : ""}`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="filter-pill"
+                    className="filter-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                {category}
+                <span className="projects-filter-count">{categoryCounts[category] || 0}</span>
               </button>
-              <button type="button" onClick={handleShowAll} className="btn-load-more btn-load-all">
+            );
+          })}
+        </Reveal>
+
+        <motion.div layout className="projects-grid">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.slice(0, visibleCount).map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        <div className="projects-actions">
+          {remaining > 0 && (
+            <>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() => setVisibleCount((count) => count + LOAD_STEP)}
+              >
+                Mostrar mais ({remaining} restantes)
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => setVisibleCount(filteredProjects.length)}
+              >
                 Ver todos ({filteredProjects.length})
               </button>
             </>
           )}
-          {visibleProjects >= filteredProjects.length &&
-            filteredProjects.length > INITIAL_VISIBLE && (
-              <button type="button" onClick={handleShowLess} className="btn-load-more">
-                Mostrar menos
-              </button>
-            )}
+          {remaining <= 0 && filteredProjects.length > INITIAL_VISIBLE && (
+            <button type="button" className="btn btn-ghost" onClick={handleShowLess}>
+              Mostrar menos
+            </button>
+          )}
         </div>
       </div>
     </section>

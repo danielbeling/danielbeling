@@ -1,238 +1,121 @@
-
-@import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro");
-
-header{
-  
-  width: 100%;
-  background-color: #ffffff;
-  border-bottom: 1px solid #eff1f3;
-  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.1);
+.site-header {
   position: fixed;
-  z-index: 9;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 16px 0;
+  transition: padding 0.3s ease;
 }
 
-header .container {
-  display: flex; 
+.site-header.is-scrolled {
+  padding: 10px 0;
+}
+
+/* O vidro fica no ::before para nao criar containing block para o menu mobile (position: fixed) */
+.header-inner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  height:60%;
-  max-width: 1300px;
-  margin: auto;
-  padding: 10px;
+  gap: 16px;
+  width: calc(100% - 32px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 12px 10px 18px;
+  border-radius: 999px;
 }
 
-.header-span {
-  color: rgb(133, 76, 230);
-}
-.links {
-  color: #000;
-  text-decoration: none;
-  font-size: 20px;
-}
-header nav {
-  display: flex;
-}
-
-header nav ul {
-  display: flex;
-}
-
-header nav ul li {
-  list-style: none;
-}
-
-header nav ul li a {
-  text-decoration: none;
-  color: #000;
-  text-transform: uppercase;
-  font-family: 'Roboto', sans-serif ;
-  font-size: 16px;
-  padding: 0.8rem;
-  transition: all 0.3s;
-}
-
-header nav ul li a:hover {
-  color: rgb(133, 76, 230);
-}
-header nav ul li a{
-  position: relative;
-  animation-name: menu;
-  animation-duration: 1s;
-  transition: 100ms;
-}
-
-header nav ul li a {
-  position: relative;
-  top: 2px;
-  left: 2px;
-}
-
-
-@media (max-width: 630px){
-  html{
-    font-size: 70%;
-  }
- .hero .container{
-   flex-direction: column;
-   text-align: center;
- }
-
- .form-group{
-   display: block;
- }
-}
-
-@media (max-width: 1120px){
-  
-   .menu-section nav{
-    display: none;
-  }
-
-  .one,
-  .two,
-  .three{
-    background-color:#252527;
-    height: 5px;
-    width: 100%;
-    margin: 6px auto;
-    transition-duration: 0.3s;
-  }
-  .menu-toggle{
-    width: 35px;
-    height: 30px;
-    margin-right: 20px;
-  }
-
-  /*Fullscreen*/
-  .menu-section.on {
-    position: fixed; /* Alterado para fixed para cobrir a tela inteira */
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    backdrop-filter: blur(17px); /* Adiciona o efeito de desfoque */
-    z-index: 10; /* Define um z-index maior para que o menu fique acima do cabeçalho */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .menu-section.on nav{
-    display: block;
-  }
-
-  
-  .menu-section.on .menu-toggle{
-    position: absolute;
-    right: 25px;
-    top: 25px;
-  }
-
-  
-  .menu-section.on .menu-toggle .one{
-    transform: rotate(45deg) translate(7px, 7px);
-    background-color: #252527;
-  }
-
-  .menu-section.on .menu-toggle .two{
-   opacity: 0;
-
-  }
-
-  .menu-section.on .menu-toggle .three{
-    transform: rotate(-45deg) translate(8px, -9px);
-    background-color: #252527;
-  }
-
-  .menu-section.on nav ul{
-    text-align: center;
-    display: block;
-  }
-
-  .menu-section.on nav ul a{ 
-   transition-duration:  0.5s;
-   font-size: 2.0rem;
-    display: block;
-    color: #000000;
-    padding: 1.8rem;
-  }
-
-  .menu-section.on nav ul .hide{ 
-     display: flex;
-     align-items: center;
-     justify-content: center;
-     padding: 0rem;
-     font-size: 1.6rem;
-   }
-
-}
-
-@media (max-width: 320px){
-  #form h3{
-    font-size: 2rem;
-  }
-
-}
-
-
-
-/*------ Settings ------*/
-.content-theme {
-  --color: #252527;
-  --size: 25px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  cursor: pointer;
-  font-size: var(--size);
-  user-select: none;
-  fill: var(--color);
-  margin: 10px;
-  margin-left: 25px;
-  transition: all 0.3s ease;
-}
-.content-theme:hover {
-  --color: rgb(133, 76, 230);
-}
-
-.content-theme .moon {
+.header-inner::before {
+  content: "";
   position: absolute;
-  animation: keyframes-fill .5s;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.content-theme .sun {
-  position: absolute;
-  display: none;
-  animation: keyframes-fill .5s;
+.is-scrolled .header-inner::before {
+  background: var(--header-bg);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 
-/* ------ On check event ------ */
-.content-theme input:checked ~ .moon {
-  display: none;
+.header-nav ul {
+  display: flex;
+  gap: 4px;
 }
 
-.content-theme input:checked ~ .sun {
+.header-nav a {
+  position: relative;
+  isolation: isolate;
   display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
 }
 
-/* ------ Hide the default checkbox ------ */
-.content-theme input {
+.header-nav a:hover,
+.header-nav a.is-active {
+  color: var(--text);
+}
+
+.nav-pill {
   position: absolute;
-  opacity: 0;
-  cursor: pointer;
-  height: 0;
-  width: 0;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-strong);
 }
 
-/* ------ Animation ------ */
-@keyframes keyframes-fill {
-  0% {
-    transform: rotate(-360deg) scale(0);
-    opacity: 0;
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.header-menu-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .header-menu-toggle {
+    display: inline-flex;
   }
 
-  75% {
-    transform: rotate(25deg);
+  .header-nav {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .header-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .header-nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-nav a {
+    padding: 12px 28px;
+    font-size: 1.5rem;
   }
 }

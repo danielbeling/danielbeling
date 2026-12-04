@@ -1,30 +1,30 @@
 import React from "react";
 import { experiences } from "../utils/constants";
-import { VerticalTimeline } from "react-vertical-timeline-component";
-import "react-vertical-timeline-component/style.min.css";
-import ExperienceCard from "./cards/ExperienceCard";
-import './styles/global.css';
+import SectionHeader from "../ui/SectionHeader";
+import Timeline from "../ui/Timeline";
 
-const Experience = () => {
-  return (
-    <div id="experience" className="experience-container">
-      <div className="experience-wrapper">
-        <div className="experience-title">Experiência</div>
-        <div className="experience-desc" style={{ marginBottom: "40px" }}>
-          Minha experiência de trabalho como engenheiro de software e atuação em diversas empresas e projetos.
-        </div>
+const items = experiences.map((experience) => ({
+  id: experience.id,
+  img: experience.img,
+  title: experience.role,
+  subtitle: experience.company,
+  date: experience.date,
+  description: experience.desc,
+  tags: experience.skills,
+}));
 
-        <VerticalTimeline>
-          {experiences.map((experience, index) => (
-            <ExperienceCard
-              key={`experience-${index}`}
-              experience={experience}
-            />
-          ))}
-        </VerticalTimeline>
-      </div>
+const Experience = () => (
+  <section id="experience" className="section" aria-labelledby="experience-title">
+    <div className="container">
+      <SectionHeader
+        id="experience-title"
+        eyebrow="Carreira"
+        title="Experiência Profissional"
+        description="Minha trajetória construindo sistemas corporativos, soluções GovTech e automações inteligentes."
+      />
+      <Timeline items={items} />
     </div>
-  );
-};
+  </section>
+);
 
 export default Experience;

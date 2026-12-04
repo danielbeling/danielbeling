@@ -1,123 +1,36 @@
-#light, #dark {
-  transition: background-color 0.3s ease, color 0.3s ease;
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #07070c;
+  --bg-soft: #0e0e17;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-strong: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f1f1f6;
+  --text-muted: #a3a3b8;
+  --text-subtle: #75758c;
+  --accent-text: #a78bfa;
+  --header-bg: rgba(7, 7, 12, 0.72);
+  --shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.7);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --orb-opacity: 0.5;
 }
 
-#light .contact-title-text,
-#light .contact-desc-text,
-#light .contact-input-text,
-#light .footer-text,
-#light .footer-link {
-  color: #33333b;
-}
-
-#light .contact-form-card {
-  background-color: #f8f8f8;
-  border: 1px solid #ccc;
-}
-
-#light .home-cv-button {
-  color: #33333b;
-}
-
-#dark {
-  background-color: #18181B;
-}
-
-#dark header {
-  background-color: #18181B;
-  border: 1px solid #cccccc28;
-  box-shadow: none;
-  transition: background-color 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
-}
-
-#dark .links {
-  color: #fff;
-  transition: color 0.3s ease;
-}
-
-#dark header nav ul li a {
-  color: #fff;
-  transition: color 0.3s ease;
-}
-
-#dark header nav ul li a:hover {
-  color: rgb(133, 76, 230);
-  transition: color 0.3s ease;
-}
-
-#dark .content-theme {
-  --color: #fff;
-  fill: var(--color);
-  transition: all 0.3s ease;
-}
-
-#dark .content-theme:hover {
-  --color: rgb(133, 76, 230);
-}
-
-#dark .one, #dark .two, #dark .three, #dark .menu-section.on .menu-toggle .three {
-  background-color: #fff;
-  transition: background-color 0.3s ease;
-}
-
-#dark .home-title, #dark .home-text-loop, #dark .home-sub-title,
-#dark .skills-title, #dark .skills-desc, #dark .skills-skill-title,
-#dark .experience-title, #dark .experience-desc, #dark .experience-card-role,
-#dark .experience-card-company, #dark .experience-card-date, #dark .experience-card-description,
-#dark .projects-title, #dark .projects-description,
-#dark .btn-projects, #dark .education-title, #dark .education-desc,
-#dark .name, #dark .degree, #dark .date, #dark .description,
-#dark .contact-title-text, #dark .contact-desc-text, #dark .contact-input-text,
-#dark .footer-text, #dark .footer-link {
-  color: #fff;
-  transition: color 0.3s ease;
-}
-
-#dark .projects-date,
-#dark .projects-private-badge {
-  color: #a1a1aa;
-}
-
-#dark .skills-skill, #dark .skills-skill-item,
-#dark .vertical-timeline-element .vertical-timeline-element-content,
-#dark .projects-skill,
-#dark .contact-form-card {
-  background-color: #1f1f24;
-  border: 1px solid #cccccc28;
-  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.35);
-  color: #ffffffc2;
-  transition: background-color 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
-}
-
-#dark .projects-filter-btn {
-  color: #e4e4e7;
-  border-color: #3f3f46;
-}
-
-#dark .projects-filter-btn:hover {
-  border-color: #854ce6;
-  color: #c4b5fd;
-}
-
-#dark .projects-filter-btn.active {
-  color: #ffffff;
-  border-color: #854ce6;
-}
-
-#dark .btn-projects {
-  border-color: #3f3f46;
-}
-
-#dark .btn-projects-primary {
-  border-color: #854ce6;
-}
-
-#dark .btn-load-more {
-  color: #fff;
-  border: 1px solid #cccccc55;
-}
-
-#dark .experience-card-skill {
-  color: #b3b3b3;
-  transition: color 0.3s ease;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f6fb;
+  --bg-soft: #ffffff;
+  --surface: rgba(255, 255, 255, 0.7);
+  --surface-strong: #ffffff;
+  --border: rgba(20, 20, 40, 0.08);
+  --border-strong: rgba(20, 20, 40, 0.16);
+  --text: #12121c;
+  --text-muted: #52526a;
+  --text-subtle: #80809a;
+  --accent-text: #6d28d9;
+  --header-bg: rgba(246, 246, 251, 0.78);
+  --shadow: 0 24px 60px -30px rgba(40, 30, 90, 0.28);
+  --grid-line: rgba(20, 20, 40, 0.055);
+  --orb-opacity: 0.28;
 }

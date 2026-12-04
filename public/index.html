@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#854CE6" />
+    <meta name="theme-color" content="#07070c" />
 
     <title>Daniel Beling | Desenvolvedor Fullstack, Automação com IA &amp; n8n</title>
     <meta
@@ -12,14 +12,23 @@
     />
     <meta
       name="keywords"
-      content="Daniel Beling, Carlos Daniel Beling de Paula, Desenvolvedor Fullstack, React, Next.js, TypeScript, Node.js, NestJS, C#, .NET, n8n, Automação com IA, Inteligência Artificial, Electron, Docker, GovTech, Portfólio"
+      content="Daniel Beling, Carlos Daniel Beling de Paula, Desenvolvedor Fullstack, Desenvolvedor Front-End, React, Next.js, TypeScript, Node.js, NestJS, C#, .NET, n8n, Automação com IA, Inteligência Artificial, Electron, Docker, GovTech, Portfólio"
     />
     <meta name="author" content="Carlos Daniel Beling de Paula" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://danieldeveloper.vercel.app/" />
 
     <link rel="icon" href="%PUBLIC_URL%/favicon.png" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/favicon.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
     <meta property="og:type" content="website" />
@@ -34,7 +43,10 @@
       property="og:description"
       content="Desenvolvedor Fullstack com foco em sistemas corporativos, GovTech, aplicações desktop com Electron, integrações e automações inteligentes com n8n e LLMs."
     />
-    <meta property="og:image" content="https://danieldeveloper.vercel.app/favicon.png" />
+    <meta property="og:image" content="https://danieldeveloper.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Daniel Beling — Desenvolvedor Fullstack, IA e Automação com n8n" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -46,37 +58,50 @@
       name="twitter:description"
       content="Portfólio profissional de Daniel Beling: React, Next.js, Node.js, NestJS, C#/.NET, Electron, IA e n8n."
     />
-    <meta name="twitter:image" content="https://danieldeveloper.vercel.app/favicon.png" />
+    <meta name="twitter:image" content="https://danieldeveloper.vercel.app/og-image.png" />
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Carlos Daniel Beling de Paula",
-        "alternateName": "Daniel Beling",
-        "url": "https://danieldeveloper.vercel.app/",
-        "email": "mailto:carlosberling@outlook.com",
-        "jobTitle": "Desenvolvedor Fullstack & Especialista em Automação com IA",
-        "sameAs": [
-          "https://github.com/danielbeling",
-          "https://www.linkedin.com/in/daniel-beling",
-          "https://www.instagram.com/danielbeling_/"
-        ],
-        "knowsAbout": [
-          "React.js",
-          "Next.js",
-          "TypeScript",
-          "Node.js",
-          "NestJS",
-          "C#",
-          ".NET",
-          "Electron.js",
-          "n8n",
-          "Inteligência Artificial",
-          "Docker",
-          "PostgreSQL",
-          "MySQL"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://danieldeveloper.vercel.app/#website",
+            "url": "https://danieldeveloper.vercel.app/",
+            "name": "Daniel Beling | Portfólio",
+            "inLanguage": "pt-BR"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://danieldeveloper.vercel.app/#person",
+            "name": "Carlos Daniel Beling de Paula",
+            "alternateName": "Daniel Beling",
+            "url": "https://danieldeveloper.vercel.app/",
+            "image": "https://danieldeveloper.vercel.app/og-image.png",
+            "email": "mailto:carlosberling@outlook.com",
+            "jobTitle": "Desenvolvedor Fullstack & Especialista em Automação com IA",
+            "sameAs": [
+              "https://github.com/danielbeling",
+              "https://www.linkedin.com/in/daniel-beling",
+              "https://www.instagram.com/danielbeling_/"
+            ],
+            "knowsAbout": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "Node.js",
+              "NestJS",
+              "C#",
+              ".NET",
+              "Electron.js",
+              "n8n",
+              "Inteligência Artificial",
+              "Docker",
+              "PostgreSQL",
+              "MySQL"
+            ]
+          }
         ]
       }
     </script>
