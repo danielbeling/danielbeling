@@ -1,69 +1,108 @@
-import React, { useState, useRef } from "react";
-import { projects } from "../utils/constants";
-import './styles/global.css';
-import './styles/projects.css';
+import React, { useState, useRef, useMemo } from "react";
+import { projects, PROJECT_CATEGORIES } from "../utils/constants";
+import ProjectCard from "./cards/ProjectCard";
+import "./styles/global.css";
+import "./styles/projects.css";
+
+const INITIAL_VISIBLE = 6;
+const LOAD_STEP = 6;
 
 const Projects = () => {
-  const [visibleProjects, setVisibleProjects] = useState(3);
+  const [selectedCategory, setSelectedCategory] = useState("Todos");
+  const [visibleProjects, setVisibleProjects] = useState(INITIAL_VISIBLE);
   const titleRef = useRef(null);
 
+  const filteredProjects = useMemo(() => {
+    if (selectedCategory === "Todos") return projects;
+    return projects.filter((project) => project.category === selectedCategory);
+  }, [selectedCategory]);
+
+  const categoryCounts = useMemo(() => {
+    const counts = { Todos: projects.length };
+    projects.forEach((project) => {
+      counts[project.category] = (counts[project.category] || 0) + 1;
+    });
+    return counts;
+  }, []);
+
+  const handleCategoryChange = (category) => {
+    setSelectedCategory(category);
+    setVisibleProjects(INITIAL_VISIBLE);
+  };
+
   const handleShowMore = () => {
-    if (visibleProjects + 3 <= projects.length) {
-      setVisibleProjects(visibleProjects + 3);
-    } else {
-      setVisibleProjects(projects.length);
-    }
+    setVisibleProjects((prev) =>
+      Math.min(prev + LOAD_STEP, filteredProjects.length)
+    );
+  };
+
+  const handleShowAll = () => {
+    setVisibleProjects(filteredProjects.length);
   };
 
   const handleShowLess = () => {
-    setVisibleProjects(3);
+    setVisibleProjects(INITIAL_VISIBLE);
     if (titleRef.current) {
-      titleRef.current.scrollIntoView({ behavior: 'smooth' });
+      titleRef.current.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <div id="projects" className="skills-container" ref={titleRef}>
+    <section id="projects" className="skills-container" ref={titleRef} aria-label="Projetos">
       <div className="skills-wrapper">
-        <div className="skills-title" style={{ marginTop: '80px' }}>Projetos</div>
-        <div className="skills-desc" style={{ marginBottom: "40px" }}>
-          Aqui estão alguns dos meus projetos nos quais venho trabalhando nos últimos anos.
-        </div>
+        <h2 className="skills-title" style={{ marginTop: "80px" }}>
+          Projetos
+        </h2>
+        <p className="skills-desc" style={{ marginBottom: "28px" }}>
+          Sistemas corporativos, soluções GovTech, automações com IA/n8n e projetos web desenvolvidos recentemente e ao longo da minha trajetória.
+        </p>
 
-        <div className="skills-skills-container">
-          {projects.slice(0, visibleProjects).map((project, index) => (
-            <div key={index} className="projects-skill">
-              <img src={project.image} className="projects-image" alt={project.title} />
-              <div className="projects-details">
-                <div className="projects-tags">
-                  {project.tags?.map((tag, tagIndex) => (
-                    <span key={tagIndex} className="projects-tag">{tag}</span>
-                  ))}
-                </div>
-              </div>
-              <div className="projects-title">{project.title}</div>
-              <p className="projects-date">{project.date}</p>
-              <p className="projects-description">{project.description}</p>
-              <div className="projects-buttons">
-                <a href={project.github} target='_blank' rel="noreferrer" className="btn-projects">Github</a>
-                <a href={project.webapp} target='_blank' rel="noreferrer" className="btn-projects">Preview</a>
-              </div>
-            </div>
+        <div className="projects-filters" role="tablist" aria-label="Filtrar projetos por categoria">
+          {PROJECT_CATEGORIES.map((category) => (
+            <button
+              key={category}
+              type="button"
+              role="tab"
+              aria-selected={selectedCategory === category}
+              onClick={() => handleCategoryChange(category)}
+              className={`projects-filter-btn ${
+                selectedCategory === category ? "active" : ""
+              }`}
+            >
+              {category}
+              <span className="projects-filter-count">
+                {categoryCounts[category] || 0}
+              </span>
+            </button>
           ))}
         </div>
 
-        {visibleProjects < projects.length && (
-          <button onClick={handleShowMore} className="btn-load-more">
-            Mostrar mais
-          </button>
-        )}
-        {visibleProjects >= projects.length && visibleProjects > 3 && (
-          <button onClick={handleShowLess} className="btn-load-more">
-            Mostrar menos
-          </button>
-        )}
+        <div className="skills-skills-container">
+          {filteredProjects.slice(0, visibleProjects).map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+
+        <div className="projects-pagination-actions">
+          {visibleProjects < filteredProjects.length && (
+            <>
+              <button type="button" onClick={handleShowMore} className="btn-load-more">
+                Mostrar mais ({filteredProjects.length - visibleProjects} restantes)
+              </button>
+              <button type="button" onClick={handleShowAll} className="btn-load-more btn-load-all">
+                Ver todos ({filteredProjects.length})
+              </button>
+            </>
+          )}
+          {visibleProjects >= filteredProjects.length &&
+            filteredProjects.length > INITIAL_VISIBLE && (
+              <button type="button" onClick={handleShowLess} className="btn-load-more">
+                Mostrar menos
+              </button>
+            )}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

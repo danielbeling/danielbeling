@@ -2,6 +2,23 @@
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+#light .contact-title-text,
+#light .contact-desc-text,
+#light .contact-input-text,
+#light .footer-text,
+#light .footer-link {
+  color: #33333b;
+}
+
+#light .contact-form-card {
+  background-color: #f8f8f8;
+  border: 1px solid #ccc;
+}
+
+#light .home-cv-button {
+  color: #33333b;
+}
+
 #dark {
   background-color: #18181B;
 }
@@ -47,28 +64,59 @@
 #dark .skills-title, #dark .skills-desc, #dark .skills-skill-title,
 #dark .experience-title, #dark .experience-desc, #dark .experience-card-role,
 #dark .experience-card-company, #dark .experience-card-date, #dark .experience-card-description,
-#dark .projects-title, #dark .projects-date, #dark .projects-description,
+#dark .projects-title, #dark .projects-description,
 #dark .btn-projects, #dark .education-title, #dark .education-desc,
 #dark .name, #dark .degree, #dark .date, #dark .description,
-#dark .larGDX, #dark .gdpPaC, #dark .gjqCHM, #dark .evBcEj,
-#dark .bKdLYL, #dark .mtsch, #dark .dpWPeO {
+#dark .contact-title-text, #dark .contact-desc-text, #dark .contact-input-text,
+#dark .footer-text, #dark .footer-link {
   color: #fff;
   transition: color 0.3s ease;
 }
 
+#dark .projects-date,
+#dark .projects-private-badge {
+  color: #a1a1aa;
+}
+
 #dark .skills-skill, #dark .skills-skill-item,
 #dark .vertical-timeline-element .vertical-timeline-element-content,
-#dark .projects-skill, #dark .jzYJsF, #dark .dAngcX {
-  background-color: #18181B;
+#dark .projects-skill,
+#dark .contact-form-card {
+  background-color: #1f1f24;
   border: 1px solid #cccccc28;
-  box-shadow: 0 10px 30px -14px rgba(71, 71, 71, 0.116);
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.35);
   color: #ffffffc2;
   transition: background-color 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
 }
+
+#dark .projects-filter-btn {
+  color: #e4e4e7;
+  border-color: #3f3f46;
+}
+
+#dark .projects-filter-btn:hover {
+  border-color: #854ce6;
+  color: #c4b5fd;
+}
+
+#dark .projects-filter-btn.active {
+  color: #ffffff;
+  border-color: #854ce6;
+}
+
+#dark .btn-projects {
+  border-color: #3f3f46;
+}
+
+#dark .btn-projects-primary {
+  border-color: #854ce6;
+}
+
 #dark .btn-load-more {
   color: #fff;
-  border: 1px solid #cccccc93;
+  border: 1px solid #cccccc55;
 }
+
 #dark .experience-card-skill {
   color: #b3b3b3;
   transition: color 0.3s ease;

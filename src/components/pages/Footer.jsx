@@ -3,9 +3,10 @@ import styled from "styled-components";
 import { Bio } from "../utils/constants";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import InstagramIcon from "@mui/icons-material/Instagram";
-import AnchorLink from 'react-anchor-link-smooth-scroll';
+import GitHubIcon from "@mui/icons-material/GitHub";
+import AnchorLink from "react-anchor-link-smooth-scroll";
 
-const FooterContainer = styled.div`
+const FooterContainer = styled.footer`
   width: 100%;
   padding: 2rem 0;
   display: flex;
@@ -22,13 +23,11 @@ const FooterWrapper = styled.div`
   gap: 14px;
   align-items: center;
   padding: 1rem;
-  color: #33333b;
 `;
 
 const Logo = styled.div`
   font-weight: 600;
   font-size: 20px;
-  color: #33333b;
 `;
 
 const Nav = styled.nav`
@@ -49,9 +48,8 @@ const Nav = styled.nav`
 `;
 
 const NavLink = styled(AnchorLink)`
-  color: #33333b;
   text-decoration: none;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   transition: color 0.2s ease-in-out;
   &:hover {
     color: rgb(133, 76, 230);
@@ -70,7 +68,6 @@ const SocialMediaIcon = styled.a`
   display: inline-block;
   margin: 0 1rem;
   font-size: 1.5rem;
-  color: #33333b;
   transition: color 0.2s ease-in-out;
   &:hover {
     color: rgb(133, 76, 230);
@@ -80,31 +77,33 @@ const SocialMediaIcon = styled.a`
 const Copyright = styled.p`
   margin-top: 1.5rem;
   font-size: 0.9rem;
-  color: #33333b;
   text-align: center;
 `;
 
 const Footer = () => {
   return (
-    <FooterContainer>
+    <FooterContainer className="site-footer">
       <FooterWrapper>
-        <Logo>Daniel Beling</Logo>
+        <Logo className="footer-text">Daniel Beling</Logo>
         <Nav>
-          <NavLink href="#about">Sobre</NavLink>
-          <NavLink href="#skills">Habilidades</NavLink>
-          <NavLink href="#experience">Experiência</NavLink>
-          <NavLink href="#projects">Projetos</NavLink>
-          <NavLink href="#education">Educação</NavLink>
+          <NavLink className="footer-link" href="#about">Sobre</NavLink>
+          <NavLink className="footer-link" href="#skills">Habilidades</NavLink>
+          <NavLink className="footer-link" href="#experience">Experiência</NavLink>
+          <NavLink className="footer-link" href="#projects">Projetos</NavLink>
+          <NavLink className="footer-link" href="#education">Educação</NavLink>
         </Nav>
         <SocialMediaIcons>
-          <SocialMediaIcon href={Bio.linkedin} target="_blank" rel="noreferrer">
+          <SocialMediaIcon className="footer-link" href={Bio.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+            <GitHubIcon />
+          </SocialMediaIcon>
+          <SocialMediaIcon className="footer-link" href={Bio.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
             <LinkedInIcon />
           </SocialMediaIcon>
-          <SocialMediaIcon href={Bio.insta} target="_blank" rel="noreferrer">
+          <SocialMediaIcon className="footer-link" href={Bio.insta} target="_blank" rel="noreferrer" aria-label="Instagram">
             <InstagramIcon />
           </SocialMediaIcon>
         </SocialMediaIcons>
-        <Copyright>&copy; 2025 Daniel Beling. Todos os direitos reservados.</Copyright>
+        <Copyright className="footer-text">&copy; 2026 Daniel Beling. Todos os direitos reservados.</Copyright>
       </FooterWrapper>
     </FooterContainer>
   );

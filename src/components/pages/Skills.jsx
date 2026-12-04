@@ -1,26 +1,31 @@
 import React from "react";
 import { skills } from "../utils/constants";
-import './styles/global.css';
+import "./styles/global.css";
 
 const Skills = () => {
   return (
-    <div id="skills" className="skills-container">
+    <section id="skills" className="skills-container" aria-label="Habilidades Técnicas">
       <div className="skills-wrapper">
-        <div className="skills-title">Habilidades</div>
-        <div className="skills-desc" style={{ marginBottom: "40px" }}>
-          Aqui estão algumas das minhas habilidades nas quais venho trabalhando nos últimos 3 anos.
-        </div>
+        <h2 className="skills-title">Habilidades</h2>
+        <p className="skills-desc" style={{ marginBottom: "40px" }}>
+          Tecnologias, frameworks e ferramentas que utilizo no dia a dia para construir sistemas fullstack, automações com n8n e soluções com Inteligência Artificial.
+        </p>
 
         <div className="skills-skills-container">
           {skills.map((skill, index) => (
-            <div key={`${index}`}>
+            <div key={skill.title || index}>
               <div className="skills-skill">
-                <div className="skills-skill-title">{skill.title}</div>
+                <h3 className="skills-skill-title">{skill.title}</h3>
                 <div className="skills-skill-list">
-                  {skill.skills.map((item, index_x) => (
-                    <div className="skills-skill-item" key={`${index_x}`}>
-                      <img src={item.image} alt={item.name} className="skills-skill-image" />
-                      {item.name}
+                  {skill.skills.map((item, indexX) => (
+                    <div className="skills-skill-item" key={item.name || indexX}>
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="skills-skill-image"
+                        loading="lazy"
+                      />
+                      <span>{item.name}</span>
                     </div>
                   ))}
                 </div>
@@ -29,7 +34,7 @@ const Skills = () => {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
